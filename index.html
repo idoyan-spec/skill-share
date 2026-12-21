@@ -103,7 +103,7 @@
   <div class="stamp">Build <span id="build"></span></div>
 </main>
 <script>
-const BUILD = "2026-10-04 01:05 v6 approve-from-phone";
+const BUILD = "2026-12-21 08:32 v7 settings-button";
 const TOKEN_DAYS = 365;          // GitHub's cap for a personal account is 365 (366 is rejected: "exceeds the allowed limit")
 const WARN_DAYS = 14;
 document.getElementById("build").textContent = BUILD;
@@ -401,7 +401,12 @@ function init() {
     await flushPending();
     renderHistory();
   };
-  $("showSetup").onclick = () => show("setup");
+  $("showSetup").onclick = () => {   // v7: the card sits above the button, so opening it looked like nothing happened
+    const open = $("setup").classList.contains("hidden");
+    show("setup", open);
+    $("showSetup").textContent = open ? "סגור הגדרות" : "הגדרות";
+    if (open) $("setup").scrollIntoView({ behavior: "smooth", block: "start" });
+  };
   $("refreshDrafts").onclick = loadDrafts;
   $("sendManual").onclick = () => {
     const m = ($("manualUrl").value || "").match(URL_RE);
